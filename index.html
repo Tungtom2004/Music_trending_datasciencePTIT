@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Trends — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">Music <span class="tag">Trends</span>   Top 100 Vietnam Music</div>
+      <nav>
+        <a href="#overview" class="active">Trang 1 (Tương tác)</a>
+        <a href="#static">Trang 2 (Thống kê tĩnh)</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="overview" class="section active">
+        <div class="hero">
+          <div class="kpi">
+            <div class="item"><div class="label">Snapshot mới nhất</div><div class="value" id="kpi-date">—</div></div>
+            <div class="item"><div class="label">Số bài trong Top</div><div class="value" id="kpi-songs">—</div></div>
+            <div class="item"><div class="label">Số nghệ sĩ</div><div class="value" id="kpi-artists">—</div></div>
+            <div class="item"><div class="label">Số thể loại</div><div class="value" id="kpi-genres">—</div></div>
+          </div>
+        </div>
+        <div class="grid cols-2" style="margin-top:18px">
+          
+          <div class="card">
+            <h3>1) Line — Lịch sử xếp hạng</h3>
+            <div class="meta">Chọn/ẩn series, lọc theo nghệ sĩ (dropdown ở trên).</div>
+            <div class="iframe-wrap">
+              <iframe src="assets/interactive_line_rank_history.html"></iframe>
+            </div>
+            <figcaption>Trục Y đảo: đi xuống = thăng hạng.</figcaption>
+          </div>
+          <div class="card">
+            <h3>2) Bar Chart — Top nghệ sĩ</h3>
+            <div class="meta">Hover để xem danh sách bài hát và rank.</div>
+            <div class="iframe-wrap">
+              <iframe src="assets/interactive_bar_top_artists_latest.html" data-fallback="assets/treemap_genres.png"></iframe>
+            </div>
+            <figcaption>Sắp xếp theo số bài có trong Top 100.</figcaption>
+          </div>
+
+          <div class="card">
+            <h3>3) Sunburst — Thị phần</h3>
+            <div class="meta">Drill-down: Thể loại ➔ Nghệ sĩ ➔ Bài hát.</div>
+            <div class="iframe-wrap">
+              <iframe src="assets/interactive_sunburst_genre_artist_song.html" data-fallback="assets/sunburst_genre_artist.png"></iframe>
+            </div>
+            <figcaption>Hover để xem giá trị; click để zoom vào nút.</figcaption>
+          </div>
+          <div class="card">
+            <h3>4) Heatmap — Tương quan</h3>
+            <div class="meta">Zoom/hover để đọc hệ số tương quan (r).</div>
+            <div class="iframe-wrap">
+              <iframe src="assets/interactive_heatmap_correlation.html" data-fallback="assets/heatmap_correlation.png"></iframe>
+            </div>
+            <figcaption>Tập trung cột <b>rank_score</b> để xem yếu tố nào ảnh hưởng đến "độ hot".</figcaption>
+          </div>
+          
+          <div class="card">
+            <h3>5) Scatter = Hồi quy — Độ tuổi bài hát</h3>
+            <div class="meta">Bài "già" (cũ) hay "trẻ" (mới) có điểm cao hơn?</div>
+            <div class="iframe-wrap">
+                <iframe src="assets/interactive_scatter_days.html" title="Scatter interactive: Days vs Score"></iframe>
+            </div>
+            <figcaption>Đường hồi quy (trendline) thể hiện xu hướng chung.</figcaption>
+          </div>
+          <div class="card">
+            <h3>6) Scatter + Hồi quy — Độ dài tiêu đề</h3>
+            <div class="meta">Tiêu đề dài hay ngắn có điểm cao hơn?</div>
+            <div class="iframe-wrap">
+                <iframe src="assets/interactive_scatter_title.html" title="Scatter interactive: Title Length vs Score"></iframe>
+            </div>
+            <figcaption>Đường hồi quy (trendline) thể hiện xu hướng chung.</figcaption>
+          </div>
+
+          <div class="card">
+            <h3>7) Treemap — Thị phần thể loại</h3>
+            <div class="meta">Click để zoom. Kích thước = Tổng Rank Score.</div>
+            <div class="iframe-wrap">
+                <iframe src="assets/interactive_treemap_genres.html" title="Treemap interactive: Genres"></iframe>
+            </div>
+            <figcaption>Biểu đồ này cho thấy thể loại nào đang "hot" nhất.</figcaption>
+          </div>
+          <div class="card">
+            <h3>8) Bar Chart- Thị phần thể loại</h3>
+            <div class="meta">Xem sự thay đổi thị phần (%) của các thể loại.</div>
+            <div class="iframe-wrap">
+                <iframe src="assets/interactive_bar_genre_share.html" title="Bar interactive: Genre Share"></iframe>
+            </div>
+            <figcaption>Thể loại nào đang chiếm ưu thế nhất</figcaption>
+          </div>
+          
+        </div>
+      </section>
+
+      <section id="static" class="section">
+        <div class="grid cols-2">
+          
+          <div class="card">
+            <h3>Histogram — Độ tuổi bài hát</h3>
+            <figure><img src="assets/hist_days_since_release.png" alt="Histogram"><figcaption>Đường đứt=Trung bình; chấm gạch=Trung vị.</figcaption></figure>
+          </div>
+          
+          <div class="card">
+            <h3>Boxplot — Rank theo thể loại</h3>
+            <figure><img src="assets/boxplot_rank_by_genre.png" alt="Boxplot"><figcaption>So sánh phân bố thứ hạng của các thể loại chính.</figcaption></figure>
+          </div>
+          
+          <div class="card">
+            <h3>Violin — Rank Score theo nhóm nghệ sĩ</h3>
+            <figure><img src="assets/violin_rankscore_by_artist_bucket.png" alt="Violin plot"><figcaption>So sánh phân bố điểm của nhóm (1 bài / 2 bài / 3+ bài).</figcaption></figure>
+          </div>
+
+          <div class="card">
+            <h3>WordCloud — Tên bài hát</h3>
+            <figure><img src="assets/wordcloud_song_titles.png" alt="Wordcloud tiêu đề"></figure>
+            <h3 style="margin-top: 15px;">WordCloud — Tên nghệ sĩ</h3>
+            <figure><img src="assets/wordcloud_artists.png" alt="Wordcloud nghệ sĩ"></figure>
+          </div>
+
+          </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const links = document.querySelectorAll('nav a');
+    function show(hash){ sections.forEach(s=>s.classList.remove('active')); const el=document.querySelector(hash||'#overview'); (el||document.querySelector('#overview')).classList.add('active'); links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === (hash||'#overview'))); }
+    window.addEventListener('hashchange', ()=>show(location.hash)); show(location.hash);
+
+    // KPI
+    fetch('assets/stats.json').then(r=>r.ok?r.json():null).then(data=>{
+      if(!data) return;
+      const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
+      set('kpi-date', data.latest_date || '—');
+      set('kpi-songs', data.num_songs || '—');
+      set('kpi-artists', data.num_artists || '—');
+      set('kpi-genres', data.num_genres || '—');
+    }).catch(()=>{});
+
+    // === Interactive fallback logic ===
+    document.querySelectorAll('iframe[data-fallback]').forEach(async (frame) => {
+      const src = frame.getAttribute('src');
+      const fallback = frame.getAttribute('data-fallback');
+      try {
+        const res = await fetch(src, { method: 'HEAD' });
+        if (!res.ok) throw new Error('missing');
+      } catch (e) {
+        const parent = frame.parentElement;
+        const img = document.createElement('img');
+        img.src = fallback;
+        img.alt = 'fallback image';
+        img.style.width = '100%';
+        img.style.display = 'block';
+        parent.replaceChild(img, frame);
+      }
+    });
+  </script>
+</body>
+</html>
